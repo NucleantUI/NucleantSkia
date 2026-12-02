@@ -24,6 +24,11 @@ extension VulkanRenderDevice {
     /// share GPU caches, but ownership stays trivially scoped: the canvas
     /// drops surface + context before the engine (and its VkDevice) go.
     ///
+    /// The device's render submits for the context: its nodes flush their
+    /// surfaces in `update` without submitting, and the context submits
+    /// once for all of them, after the last update and ahead of the
+    /// device's own submission (`beforeSubmit`).
+    ///
     /// The extension lists are re-derived with the same availability
     /// checks the engine's init runs, so they name exactly what was
     /// enabled — Skia's caps need the truth (portability_subset above
@@ -45,7 +50,7 @@ extension VulkanRenderDevice {
         if availableDevice.contains("VK_EXT_metal_objects") {
             deviceExtensions.append("VK_EXT_metal_objects")
         }
-        return try SkiaVulkanContext(
+        let context = try SkiaVulkanContext(
             instance:           instance,
             physicalDevice:     physicalDevice,
             device:             device,
@@ -54,6 +59,11 @@ extension VulkanRenderDevice {
             instanceExtensions: instanceExtensions,
             deviceExtensions:   deviceExtensions
         )
+        // Weakly: the device keeps what is added here for its whole life,
+        // and the context goes with its last canvas.
+        beforeSubmit.append { [weak context] in context?.submitWhatWasFlushed() }
+        context.isSubmittedOncePerRender = true
+        return context
     }
 
     /// Build the engine-owned VkImage (same shape as the thor node's

@@ -23,6 +23,17 @@ public final class SkiaVulkanContext {
 
     public let base: OpaquePointer
 
+    /// Whether something submits what this context's surfaces flush
+    /// without submitting (`SkiaSurface.flushWithoutSubmitting`): true for
+    /// a context `VulkanRenderDevice.makeSkiaContext` made, which the
+    /// device's render submits once, after every node's update. A node
+    /// asks before it leaves its drawing unsubmitted: on a context nothing
+    /// submits for, it submits itself.
+    public internal(set) var isSubmittedOncePerRender = false
+
+    /// Surfaces have flushed without submitting since the last submission.
+    var hasUnsubmittedWork = false
+
     /// `instanceExtensions`/`deviceExtensions` must name exactly what was
     /// enabled at instance/device creation — Skia's caps read them (most
     /// importantly VK_KHR_portability_subset, which keeps it inside
@@ -59,6 +70,23 @@ public final class SkiaVulkanContext {
 
     deinit {
         cskia_context_destroy(base)
+    }
+
+    /// Submit to the queue what this context's surfaces flushed since the
+    /// last submission — all of it in one — without waiting for the GPU.
+    @discardableResult
+    public func submit() -> Bool {
+        hasUnsubmittedWork = false
+        return cskia_context_submit(base)
+    }
+
+    /// `submit`, when there is something to: what the device's render runs
+    /// between its nodes' updates and its own submission.
+    func submitWhatWasFlushed() {
+        guard hasUnsubmittedWork else { return }
+        if !submit() {
+            print("SkiaVulkanContext: submit failed")
+        }
     }
 }
 

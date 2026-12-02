@@ -103,12 +103,28 @@ public final class SkiaSurface {
         syncCpu:     Bool = false
     ) -> Bool {
         guard let base else { return false }
+        // Ganesh's submit takes everything flushed with it.
+        context.hasUnsubmittedWork = false
         return cskia_context_flush(
             context.base,
             base,
             finalLayout,
             syncCpu
         )
+    }
+
+    /// Flush all recorded drawing and leave the image in `finalLayout`,
+    /// without submitting: the work waits with the context, behind what
+    /// other surfaces flushed this way, for one `SkiaVulkanContext.submit`
+    /// to send all of it to the queue. For when several surfaces are
+    /// flushed at one moment — a frame's canvases — and one submission
+    /// will do for all of them.
+    @discardableResult
+    public func flushWithoutSubmitting(finalLayout: UInt32) -> Bool {
+        guard let base else { return false }
+        guard cskia_surface_flush(context.base, base, finalLayout) else { return false }
+        context.hasUnsubmittedWork = true
+        return true
     }
 
     // MARK: - Basic draw
