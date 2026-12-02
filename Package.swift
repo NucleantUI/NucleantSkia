@@ -274,6 +274,13 @@ func prebuiltSkiaTargets(_ skia: Target) -> [Target] {
                     .define("SK_VULKAN"),
                     .define("SK_USE_INTERNAL_VULKAN_HEADERS"),
                     .define("CSKIA_SVG"),
+                    // Visual Studio 2026's C++ standard library (MSVC 14.5x)
+                    // refuses a clang older than 22 outright, at its first
+                    // header (STL1000) — and Swift 6.3's clang is 21. This
+                    // is the library's own switch for building with the
+                    // compiler at hand anyway; with an older Visual Studio,
+                    // or a newer clang, it does nothing.
+                    .define("_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH"),
                     .headerSearchPath("skia"),
                 ],
                 linkerSettings: [
