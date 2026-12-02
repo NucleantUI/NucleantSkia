@@ -2,11 +2,11 @@
 //  SkiaTestSupport.swift
 //  NucleantSkiaTests
 //
-//  What the GPU suites share — SkiaWebGPUTests (the browser) and
-//  SkiaWin32Tests (Windows): a composite slot for one Skia node, and pixel
-//  checks on what was read back.
+//  What the GPU suites share — SkiaWebGPUTests (the browser),
+//  SkiaWin32Tests (Windows) and SkiaRenderTests (macOS): a composite slot
+//  for one Skia node, and pixel checks on what was read back.
 //
-#if os(WASI) || os(Windows)
+#if os(WASI) || os(Windows) || os(macOS)
 import Testing
 import Observation
 import CVulkan

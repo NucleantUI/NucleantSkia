@@ -90,10 +90,16 @@ extension SkiaShaderNode {
         // an explicit final state matching what the barrier below assumes.
         // UInt32(...): a Vulkan enum's raw value is Int32 on Windows.
         surface.notifyLayout(UInt32(currentLayout.rawValue))
-        let flushed = surface.flush(
-            finalLayout: UInt32(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL.rawValue),
-            syncCpu:     false
-        )
+        // One submission for every canvas this render draws, where the
+        // context has someone to make it: the device's render, once every
+        // node has flushed and before its own submission — which holds the
+        // barrier below, and so still comes after Skia's work on the
+        // queue. A context nothing submits for is submitted here, as each
+        // node's always was.
+        let attachment = UInt32(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL.rawValue)
+        let flushed = canvas.context.isSubmittedOncePerRender
+            ? surface.flushWithoutSubmitting(finalLayout: attachment)
+            : surface.flush(finalLayout: attachment, syncCpu: false)
         guard flushed else {
             if device.warnedFailedNodes.insert(id).inserted {
                 print("VulkanRenderEngine: skia node \(id) flush/submit failed — logged once")

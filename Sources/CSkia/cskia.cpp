@@ -265,6 +265,31 @@ bool cskia_context_flush(
     return ctx->gr->submit(sync_cpu ? GrSyncCpu::kYes : GrSyncCpu::kNo);
 }
 
+bool cskia_surface_flush(
+    cskia_context_t* ctx,
+    cskia_surface_t* surface,
+    uint32_t         final_layout)
+{
+    if (!ctx || !ctx->gr || !surface || !surface->surface) {
+        return false;
+    }
+    // Into Ganesh's command buffer, which it keeps open until a submit:
+    // every surface flushed before then goes to the queue with this one.
+    skgpu::MutableTextureState newState = skgpu::MutableTextureStates::MakeVulkan(
+        static_cast<VkImageLayout>(final_layout),
+        VK_QUEUE_FAMILY_IGNORED);
+    ctx->gr->flush(surface->surface.get(), GrFlushInfo(), &newState);
+    return true;
+}
+
+bool cskia_context_submit(cskia_context_t* ctx)
+{
+    if (!ctx || !ctx->gr) {
+        return false;
+    }
+    return ctx->gr->submit(GrSyncCpu::kNo);
+}
+
 // MARK: - Basic draw
 
 void cskia_canvas_clear(

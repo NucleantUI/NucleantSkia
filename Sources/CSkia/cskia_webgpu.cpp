@@ -424,6 +424,25 @@ bool cskia_context_flush(
     return submit_recording(ctx);
 }
 
+bool cskia_surface_flush(
+    cskia_context_t* ctx,
+    cskia_surface_t* surface,
+    uint32_t         final_layout)
+{
+    // Nothing to do per surface: the context's one recorder holds what
+    // every surface drew, and the submit snaps all of it.
+    (void)final_layout;
+    return ctx && ctx->recorder && surface && surface->surface;
+}
+
+bool cskia_context_submit(cskia_context_t* ctx)
+{
+    if (!ctx || !ctx->recorder) {
+        return false;
+    }
+    return submit_recording(ctx);
+}
+
 // MARK: - Basic draw
 
 void cskia_canvas_clear(

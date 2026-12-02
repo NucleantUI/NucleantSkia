@@ -94,6 +94,20 @@ bool cskia_context_flush(
     uint32_t         final_layout,
     bool             sync_cpu);
 
+/// The first half of `cskia_context_flush` alone: flush the surface's
+/// recorded drawing and transition the image to `final_layout`, without
+/// submitting. The work stays with the context, behind what other surfaces
+/// flushed this way, until `cskia_context_submit` (or a
+/// `cskia_context_flush`) sends all of it to the queue in one submission.
+bool cskia_surface_flush(
+    cskia_context_t* ctx,
+    cskia_surface_t* surface,
+    uint32_t         final_layout);
+
+/// Submit to the queue everything flushed since the last submission,
+/// without waiting for the GPU. Nothing flushed is nothing submitted.
+bool cskia_context_submit(cskia_context_t* ctx);
+
 // MARK: - Basic draw (Swift-side content + smoke tests)
 
 void cskia_canvas_clear(
