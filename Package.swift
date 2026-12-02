@@ -98,32 +98,32 @@ func prebuiltSkiaArchive() -> String {
 /// release.
 let releasedSkia: [String: (url: String, checksum: String)] = [
     "Skia.xcframework.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/Skia.xcframework.zip",
-        checksum: "023fd3964e96a7344765119c8293fb8592ba5cbc44800ecf789d0c34e447b9a2"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/Skia.xcframework.zip",
+        checksum: "fc0adeb2046bb4dccd295bc2329ddd4fa43c37251e1ddb2aef010b8053ce8b22"
     ),
     "skia-android-arm64-v8a.artifactbundle.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/skia-android-arm64-v8a.artifactbundle.zip",
-        checksum: "2d875d037c6e21ad8d01f4eada271b1a16d64369c030729e59e7ecd63bc6896c"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/skia-android-arm64-v8a.artifactbundle.zip",
+        checksum: "012aaef44a28816078f80a53ed0c036a212efc84a750b325be6732a432aef1d8"
     ),
     "skia-android-x86_64.artifactbundle.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/skia-android-x86_64.artifactbundle.zip",
-        checksum: "be4f901cbaa269fd9d849cfc104564e594b2aa1e2fb309a42bec97caa72cb8e1"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/skia-android-x86_64.artifactbundle.zip",
+        checksum: "931fc10d259a06bf2b5db6fa6a8440c73926f234a8c7cd3f8915f1026a7a77b0"
     ),
     "skia-linux-aarch64.artifactbundle.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/skia-linux-aarch64.artifactbundle.zip",
-        checksum: "6d7b385b5714db5859096e74b47ebdb03a4d546829bc53a6bffb8da631258bf0"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/skia-linux-aarch64.artifactbundle.zip",
+        checksum: "cb3d1290502fa31fe69a7b409eb62c128c8da12f020db86ea5b0404d1ee018f3"
     ),
     "skia-linux-x86_64.artifactbundle.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/skia-linux-x86_64.artifactbundle.zip",
-        checksum: "3d9d6240bad23a9e949329e8466566cb79e348e45686b4f6d852d602bad85986"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/skia-linux-x86_64.artifactbundle.zip",
+        checksum: "35d6f6205b93b1c4fcfa4fa8f6390eb18bfe625ae8ce20886b36a2e1bd0c21b9"
     ),
     "skia-wasm32.artifactbundle.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/skia-wasm32.artifactbundle.zip",
-        checksum: "249433ce55ef6ab05dd7d7f5455128bed40ed738bd717fa3d136d2b70e79fce9"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/skia-wasm32.artifactbundle.zip",
+        checksum: "bb6767c0e7d4d5c665ae9f7f094e7acdbcd6e12522b7a69f735d6048f77374c5"
     ),
     "skia-windows-x86_64.artifactbundle.zip": (
-        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.0/skia-windows-x86_64.artifactbundle.zip",
-        checksum: "8553d211c47fa5401ce66354a6f1217a6e14c5132929801a18cdd48505065728"
+        url: "https://github.com/NucleantUI/NucleantSkia/releases/download/0.1.1/skia-windows-x86_64.artifactbundle.zip",
+        checksum: "11611b85847a04039a392a40ec2f445d71c75ebedf42d323372934b3675c3e6e"
     ),
 ]
 
